@@ -1075,6 +1075,10 @@ private extension EventPlatformClient {
      * - Parameter completion: callback invoked upon receiving the server response
      */
     private func httpPost(url: URL, body: Data? = nil, completion: @escaping ((Result<Void, PostEventError>) -> Void)) {
+        guard !Session.usageReportsAreOffForOpenRung else {
+            completion(.success(())) // dropped, not sent
+            return
+        }
         DDLogDebug("EPC: Attempting to POST events")
         let request = dataStore.session.request(with: url, method: .post, bodyData: body, bodyEncoding: .json)
         let task = dataStore.session.dataTask(with: request, completionHandler: { (_, response, error) in

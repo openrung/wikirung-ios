@@ -1,0 +1,8 @@
+framework module "OpenRungCore" {
+	header "ref.h"
+    header "Binding.objc.h"
+    header "Universe.objc.h"
+    header "OpenRungCore.h"
+
+    export *
+}

@@ -53,6 +53,10 @@ import CoreData
     }
 
     public var config: WMFFeatureConfigResponse.Common.YearInReview? {
+        // Year in Review is the Wikimedia Foundation's campaign, in its branding: not in WikiRung.
+        if Bundle.main.bundleIdentifier?.hasPrefix("org.openrung.wikirung") == true {
+            return nil
+        }
         let featureConfig = developerSettingsDataController.loadFeatureConfig()
         let remoteConfig = featureConfig?.common.yir(year: Self.targetYear)
 

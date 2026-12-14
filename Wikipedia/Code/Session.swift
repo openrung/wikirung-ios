@@ -174,10 +174,18 @@ public class Session: NSObject {
         }
     }
     
+    // OpenRung proof of concept: the app sets these before the first session is made. The SDK is
+    // linked into the app only, so this framework, which the extensions share, reaches it here.
+    public static var configureForOpenRung: (URLSessionConfiguration) -> Void = { _ in }
+    public static var taskDidFinishForOpenRung: (URLSessionTask, URLSessionTaskMetrics) -> Void = { _, _ in }
+    // This copy never sends usage reports.
+    public static let usageReportsAreOffForOpenRung = true
+
     private static func getURLSession(with permanentCacheController: PermanentCacheController? = nil, delegate: SessionDelegate) -> URLSession {
         let config = URLSessionConfiguration.default
         config.httpCookieStorage = Session.defaultCookieStorage
         config.urlCache = permanentCacheController?.urlCache ?? URLCache.shared
+        Session.configureForOpenRung(config)
         return URLSession(configuration: config, delegate: delegate, delegateQueue: delegate.delegateQueue)
     }
     
@@ -889,6 +897,10 @@ class SessionDelegate: NSObject, URLSessionDelegate, URLSessionDataDelegate {
         callback(data)
     }
     
+    func urlSession(_ session: URLSession, task: URLSessionTask, didFinishCollecting metrics: URLSessionTaskMetrics) {
+        Session.taskDidFinishForOpenRung(task, metrics)
+    }
+
     func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWithError error: Error?) {
         guard let callback = callbacks[task.taskIdentifier] else {
             return

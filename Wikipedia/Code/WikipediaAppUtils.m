@@ -33,13 +33,13 @@ NS_ASSUME_NONNULL_BEGIN
 }
 
 + (NSString *)versionName {
-    return [NSString stringWithFormat:@"WikipediaApp/%@",
+    return [NSString stringWithFormat:@"WikiRung/%@",
                                       [[NSBundle mainBundle] wmf_appVersion]];
 }
 
 + (NSString *)versionedUserAgent {
     UIDevice *d = [UIDevice currentDevice];
-    return [NSString stringWithFormat:@"WikipediaApp/%@ (iOS %@; %@)",
+    return [NSString stringWithFormat:@"WikiRung/%@ (iOS %@; %@)",
                                       [[NSBundle mainBundle] wmf_appVersion],
                                       [d systemVersion],
                                       [self formFactor]];

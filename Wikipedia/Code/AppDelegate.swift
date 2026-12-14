@@ -22,6 +22,10 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     private static let backgroundDatabaseHousekeeperTaskIdentifier = "org.wikimedia.wikipedia.databaseHousekeeper"
     
     // TODO: Refactor background task refresh and notification token registration logic out of WMFAppViewController. Then we can then move tab bar instantiation into SceneDelegate.
+    #if canImport(OpenRung)
+    // Declared first, so it runs before the view controller below can make a session.
+    private let openRung: Void = OpenRungPoc.start()
+    #endif
     let appViewController = WMFAppViewController()
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {

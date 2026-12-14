@@ -1,22 +1,25 @@
 {
-  "images" : [
+  "images": [
     {
-      "idiom" : "universal",
-      "filename" : "splashscreen-wordmark.pdf"
+      "filename": "splashscreen-wordmark.svg",
+      "idiom": "universal"
     },
     {
-      "idiom" : "universal",
-      "filename" : "splashscreen-wordmark-dark.pdf",
-      "appearances" : [
+      "appearances": [
         {
-          "appearance" : "luminosity",
-          "value" : "dark"
+          "appearance": "luminosity",
+          "value": "dark"
         }
-      ]
+      ],
+      "filename": "splashscreen-wordmark-dark.svg",
+      "idiom": "universal"
     }
   ],
-  "info" : {
-    "version" : 1,
-    "author" : "xcode"
+  "info": {
+    "author": "xcode",
+    "version": 1
+  },
+  "properties": {
+    "preserves-vector-representation": true
   }
 }
